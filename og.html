@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Brawl Arena OG</title></head>
+<body style="background:#1b1140;color:#fff;font:20px sans-serif;padding:20px">Ładowanie wersji OG...
+<script>
+fetch('index.html?og='+Date.now()).then(function(r){
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ return r.text();
+}).then(function(t){
+ t=t.replace(/<script\b[^>]*\bsrc=[^>]*>\s*<\/script>/gi,'');
+ var extra='<script>(function(){'+
+ 'var b=document.createElement("a");b.href="index.html";b.textContent="◀ NOWA WERSJA";'+
+ 'b.style.cssText="position:fixed;top:8px;right:8px;z-index:60;font:900 13px Arial Black,Impact,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:12px;text-decoration:none;border:2px solid rgba(255,255,255,.35)";'+
+ 'document.body.appendChild(b);'+
+ 'var m=document.getElementById("menu"),p=document.getElementById("play");'+
+ 'var h=document.createElement("div");h.textContent="Lewy kciuk: ruch • Czerwony: atak (przeciągnij, by celować) • Żółty: super";'+
+ 'h.style.cssText="font:700 12px Arial,sans-serif;opacity:.85;text-align:center";'+
+ 'if(p)p.after(h);'+
+ 'var s=m&&m.querySelector(".sub");if(s)s.textContent="🕰️ WERSJA OG • 3 vs 3 • WALKA O DIAMENTY";'+
+ 'setInterval(function(){b.style.display=(m&&m.classList.contains("on"))?"":"none";},300);'+
+ '})();<\/script>';
+ t=t.replace('</body>',extra+'</body>');
+ document.open();document.write(t);document.close();
+}).catch(function(e){document.body.textContent='Błąd: '+e.message;});
+</script></body></html>
